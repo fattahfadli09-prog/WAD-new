@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+ 
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TokoMultiSeller - Premium Marketplace</title>
+ 
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    
+    <style>
+        /* Fullscreen specific styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0A0A0A;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .landing-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(circle at 30% 40%, #1A1A0A 0%, #0A0A0A 60%, #050505 100%);
+            padding: 40px 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Animated background elements */
+        .landing-container::before {
+            content: '';
+            position: absolute;
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(255, 215, 0, 0.08) 0%, transparent 70%);
+            top: -200px;
+            right: -200px;
+            border-radius: 50%;
+            animation: float 15s ease-in-out infinite;
+        }
+
+        .landing-container::after {
+            content: '';
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(255, 215, 0, 0.05) 0%, transparent 70%);
+            bottom: -150px;
+            left: -150px;
+            border-radius: 50%;
+            animation: float 12s ease-in-out infinite reverse;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(30px, -30px) scale(1.05); }
+            66% { transform: translate(-20px, 20px) scale(0.95); }
+        }
+
+        .hero-wrapper {
+            width: 100%;
+            max-width: 1300px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Logo / Header Section */
+        .brand-section {
+            text-align: center;
+            margin-bottom: 60px;
+            animation: fadeInDown 0.8s ease-out;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .brand-icon {
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 60px;
+            margin: 0 auto 30px;
+            box-shadow: 0 20px 60px rgba(255, 215, 0, 0.3), 0 0 80px rgba(255, 215, 0, 0.15);
+            animation: glow 3s ease-in-out infinite;
+        }
+
+        @keyframes glow {
+            0%, 100% { box-shadow: 0 20px 60px rgba(255, 215, 0, 0.3), 0 0 80px rgba(255, 215, 0, 0.15); }
+            50% { box-shadow: 0 20px 80px rgba(255, 215, 0, 0.5), 0 0 120px rgba(255, 215, 0, 0.25); }
+        }
+
+        .brand-title {
+            font-size: 64px;
+            font-weight: 900;
+            background: linear-gradient(135deg, #FFD700 0%, #FFC800 50%, #FFB800 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 16px;
+            letter-spacing: -1px;
+            text-shadow: 0 0 60px rgba(255, 215, 0, 0.3);
+        }
+
+        .brand-subtitle {
+            font-size: 18px;
+            color: #AAAAAA;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 500;
+        }
+
+        /* Main Card */
+        .main-card {
+            background: rgba(13, 13, 13, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 40px;
+            border: 1px solid #FFD70030;
+            overflow: hidden;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6), 0 0 0 1px #FFD70015, inset 0 1px 0 #FFD70010;
+            max-width: 900px;
+            margin: 0 auto;
+            animation: fadeInUp 0.8s ease-out 0.2s both;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Card Header */
+        .card-header {
+            background: linear-gradient(135deg, #1A1A0A 0%, #0D0D0D 100%);
+            padding: 48px 48px 36px;
+            border-bottom: 1px solid #FFD70020;
+            text-align: center;
+        }
+
+        .welcome-emoji {
+            font-size: 64px;
+            margin-bottom: 20px;
+            filter: drop-shadow(0 0 30px rgba(255, 215, 0, 0.3));
+        }
+
+        .card-header h2 {
+            font-size: 42px;
+            font-weight: 800;
+            color: #FFD700;
+            margin-bottom: 16px;
+            letter-spacing: -0.5px;
+        }
+
+        .card-header p {
+            font-size: 18px;
+            color: #CCCCCC;
+            line-height: 1.7;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Role Buttons */
+        .card-body {
+            padding: 48px;
+        }
+
+        .role-buttons {
+            display: flex;
+            gap: 24px;
+            justify-content: center;
+        }
+
+        .role-btn {
+            flex: 1;
+            max-width: 300px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 16px;
+            padding: 32px 24px;
+            border-radius: 24px;
+            text-decoration: none;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .role-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+
+        .role-btn:hover::before {
+            opacity: 1;
+        }
+
+        .role-btn.buyer {
+            background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+            box-shadow: 0 10px 40px rgba(255, 215, 0, 0.3);
+        }
+
+        .role-btn.buyer:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 20px 60px rgba(255, 215, 0, 0.5);
+        }
+
+        .role-btn.seller {
+            background: #1A1A1A;
+            border: 2px solid #FFD70040;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .role-btn.seller:hover {
+            transform: translateY(-8px) scale(1.02);
+            border-color: #FFD700;
+            box-shadow: 0 20px 60px rgba(255, 215, 0, 0.2);
+            background: #222210;
+        }
+
+        .role-icon {
+            font-size: 56px;
+            transition: transform 0.4s;
+        }
+
+        .role-btn:hover .role-icon {
+            transform: scale(1.1);
+        }
+
+        .role-btn.buyer .role-icon,
+        .role-btn.buyer .role-title,
+        .role-btn.buyer .role-desc {
+            color: #0A0A0A;
+        }
+
+        .role-title {
+            font-size: 28px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        .role-btn.seller .role-title,
+        .role-btn.seller .role-desc {
+            color: #FFD700;
+        }
+
+        .role-desc {
+            font-size: 14px;
+            opacity: 0.8;
+            font-weight: 500;
+        }
+
+        /* Enhanced Footer Section - New Design */
+        .footer-section {
+            margin-top: 80px;
+            text-align: center;
+            animation: fadeInUp 0.8s ease-out 0.4s both;
+        }
+
+        .trust-badges {
+            display: flex;
+            justify-content: center;
+            gap: 60px;
+            margin-bottom: 40px;
+        }
+
+        .badge-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .badge-icon {
+            width: 64px;
+            height: 64px;
+            background: rgba(255, 215, 0, 0.1);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            border: 1px solid #FFD70030;
+            transition: all 0.3s;
+        }
+
+        .badge-item:hover .badge-icon {
+            background: rgba(255, 215, 0, 0.2);
+            border-color: #FFD700;
+            transform: translateY(-5px);
+        }
+
+        .badge-text {
+            font-size: 16px;
+            font-weight: 700;
+            color: #FFD700;
+            letter-spacing: 0.5px;
+        }
+
+        .badge-subtext {
+            font-size: 13px;
+            color: #888888;
+        }
+
+        .divider {
+            width: 200px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #FFD70040, transparent);
+            margin: 40px auto;
+        }
+
+        .testimonial {
+            max-width: 600px;
+            margin: 0 auto 40px;
+            padding: 24px 32px;
+            background: rgba(255, 215, 0, 0.03);
+            border-radius: 20px;
+            border: 1px solid #FFD70020;
+        }
+
+        .testimonial-text {
+            font-size: 18px;
+            color: #CCCCCC;
+            font-style: italic;
+            line-height: 1.6;
+            margin-bottom: 16px;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .author-avatar {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            color: #0A0A0A;
+        }
+
+        .author-info {
+            text-align: left;
+        }
+
+        .author-name {
+            font-weight: 700;
+            color: #FFD700;
+        }
+
+        .author-title {
+            font-size: 12px;
+            color: #888888;
+        }
+
+        .copyright {
+            font-size: 14px;
+            color: #555555;
+            margin-top: 40px;
+        }
+
+        .copyright a {
+            color: #FFD700;
+            text-decoration: none;
+            opacity: 0.7;
+            transition: opacity 0.3s;
+        }
+
+        .copyright a:hover {
+            opacity: 1;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .brand-title {
+                font-size: 40px;
+            }
+
+            .brand-icon {
+                width: 90px;
+                height: 90px;
+                font-size: 45px;
+            }
+
+            .card-header {
+                padding: 32px 24px;
+            }
+
+            .card-header h2 {
+                font-size: 32px;
+            }
+
+            .card-header p {
+                font-size: 16px;
+            }
+
+            .card-body {
+                padding: 32px 24px;
+            }
+
+            .role-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .role-btn {
+                max-width: 100%;
+                width: 100%;
+            }
+
+            .trust-badges {
+                gap: 30px;
+                flex-wrap: wrap;
+            }
+
+            .badge-icon {
+                width: 50px;
+                height: 50px;
+                font-size: 24px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .testimonial {
+                padding: 16px 20px;
+            }
+
+            .testimonial-text {
+                font-size: 15px;
+            }
+        }
+    </style>
+</head>
+ 
+<body>
+    <div class="landing-container">
+        <div class="hero-wrapper">
+            
+            <!-- Brand Section -->
+            <div class="brand-section">
+                <div class="brand-icon">🛍️</div>
+                <h1 class="brand-title">TokoMultiSeller</h1>
+                <p class="brand-subtitle">Modern & Efficient Marketplace Platform</p>
+            </div>
+ 
+            <!-- Main Card -->
+            <div class="main-card">
+                <!-- Card Header -->
+                <div class="card-header">
+                    <div class="welcome-emoji">👋✨</div>
+                    <h2>Welcome!</h2>
+                    <p>
+                        Choose your role to get started. Buyers search for the best products, 
+                        Sellers manage their store and submit offers.
+                    </p>
+                </div>
+ 
+                <!-- Role Buttons -->
+                <div class="card-body">
+                    <div class="role-buttons">
+                        <a href="buyer.html" class="role-btn buyer">
+                            <span class="role-icon">🛒</span>
+                            <span class="role-title">Enter as Buyer</span>
+                            <span class="role-desc">Find products • Compare prices • Shop now</span>
+                        </a>
+ 
+                        <a href="seller.html" class="role-btn seller">
+                            <span class="role-icon">🏪</span>
+                            <span class="role-title">Enter as Seller</span>
+                            <span class="role-desc">Manage store • Send offers • Track orders</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Enhanced Footer Section -->
+            <div class="footer-section">
+                <!-- Trust Badges -->
+                <div class="trust-badges">
+                    <div class="badge-item">
+                        <div class="badge-icon">⚡</div>
+                        <div class="badge-text">Real-time</div>
+                        <div class="badge-subtext">Live chat & instant updates</div>
+                    </div>
+                    <div class="badge-item">
+                        <div class="badge-icon">🔒</div>
+                        <div class="badge-text">Secure</div>
+                        <div class="badge-subtext">Firebase encrypted data</div>
+                    </div>
+                    <div class="badge-item">
+                        <div class="badge-icon">📱</div>
+                        <div class="badge-text">Responsive</div>
+                        <div class="badge-subtext">Works on all devices</div>
+                    </div>
+                    <div class="badge-item">
+                        <div class="badge-icon">💎</div>
+                        <div class="badge-text">Premium</div>
+                        <div class="badge-subtext">Quality guaranteed</div>
+                    </div>
+                </div>
+
+                <!-- Divider -->
+                <div class="divider"></div>
+
+                <!-- Testimonial -->
+                <div class="testimonial">
+                    <div class="testimonial-text">
+                        "Website marketplace terbaik yang pernah saya coba, sangat cepat, dan sellernya ramah-ramah."
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">👤</div>
+                        <div class="author-info">
+                            <div class="author-name">Fattah Jendra</div>
+                            <div class="author-title">Verified Buyer • 50+ Purchases</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Copyright -->
+                <div class="copyright">
+                    © 2026 TokoMultiSeller · <a href="#">Terms</a> · <a href="#">Privacy</a> · <a href="#">Contact</a>
+                    <br><br>
+                    <span style="opacity: 0.5;">✨ Premium Marketplace · Black & Gold Edition ✨</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+ 
+</html>
